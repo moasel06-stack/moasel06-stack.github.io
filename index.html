@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 /* v252 orb ring + lighting */
 #orb{position:relative;z-index:1;border-color:transparent!important;background:none!important;box-shadow:none!important}
 #orbw::before{content:'';position:absolute;left:5%;top:5%;width:90%;aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;box-sizing:border-box;background:radial-gradient(circle at 50% 50%,rgba(40,255,200,.62) 0,rgba(20,200,170,.42) 28%,rgba(8,110,100,.34) 55%,rgba(2,34,34,.9) 100%);box-shadow:inset 0 0 18px rgba(40,255,210,.3)}
-#orbw::after{content:'';position:absolute;left:5%;top:5%;width:90%;aspect-ratio:1;border-radius:50%;z-index:2;pointer-events:none;background:conic-gradient(from var(--oa,0deg),#38d9ff,#4f8cff,#8a6bff,#c06bff,#ff6fd0,#ff7a7a,#ff9a3c,#ffd23f,#b8f23a,#37f08a,#2ee6c8,#38d9ff);-webkit-mask:radial-gradient(circle closest-side,transparent 78%,rgba(0,0,0,.14) 84%,rgba(0,0,0,.4) 91%,rgba(0,0,0,.75) 96%,#000 98.1%,#000 100%,transparent 100.4%);mask:radial-gradient(circle closest-side,transparent 78%,rgba(0,0,0,.14) 84%,rgba(0,0,0,.4) 91%,rgba(0,0,0,.75) 96%,#000 98.1%,#000 100%,transparent 100.4%)}
+#orbw::after{content:'';position:absolute;left:5%;top:5%;width:90%;aspect-ratio:1;border-radius:50%;z-index:2;pointer-events:none;background:conic-gradient(from var(--oa,0deg),#38d9ff,#4f8cff,#8a6bff,#c06bff,#ff6fd0,#ff7a7a,#ff9a3c,#ffd23f,#b8f23a,#37f08a,#2ee6c8,#38d9ff);-webkit-mask:radial-gradient(circle closest-side,transparent 66%,rgba(0,0,0,.18) 74%,rgba(0,0,0,.5) 84%,rgba(0,0,0,.85) 93%,#000 96%,#000 100%,transparent 100.4%);mask:radial-gradient(circle closest-side,transparent 66%,rgba(0,0,0,.18) 74%,rgba(0,0,0,.5) 84%,rgba(0,0,0,.85) 93%,#000 96%,#000 100%,transparent 100.4%)}
 #orbw #spk{z-index:3;text-shadow:0 0 6px #000,0 0 10px #000}
 #avsw{position:absolute;left:0;right:0;top:calc(var(--u)*-31);display:flex;justify-content:center;z-index:4}
 #avsw div{display:flex;border:calc(var(--u)*2.2) solid rgba(70,235,215,.85);border-radius:calc(var(--u)*7);overflow:hidden;background:rgba(2,16,8,.85)}
@@ -120,7 +120,7 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 </head><body><div class="app">
   <div class="hdr">
     <button class="sq nb" id="nbtn" aria-label="News"><i></i>LOG</button>
-    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v254</small></h1>
+    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v255</small></h1>
     <button class="sq" id="sq" aria-label="Settings">&#9881;</button>
   </div>
   <div class="row3">
@@ -2581,7 +2581,7 @@ function sensV(){try{return parseFloat(localStorage.getItem('ar_sens')||'0.7')}c
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function frame(){
     var W=cv.width,R=W*0.355,c=W/2;cx.clearRect(0,0,W,W);
-    ang+=0.026*speed*(aiOn?1:0.2);
+    ang+=0.055;
     var ca=Math.cos(ang),sa=Math.sin(ang),tilt=0.4,ct=Math.cos(tilt),st=Math.sin(tilt);
     var g0=cx.createRadialGradient(c,c,0,c,c,R*1.05);g0.addColorStop(0,'rgba(190,255,235,.55)');g0.addColorStop(.4,'rgba(60,255,200,.22)');g0.addColorStop(1,'rgba(60,255,200,0)');
     cx.fillStyle=g0;cx.beginPath();cx.arc(c,c,R*1.05,0,6.283);cx.fill();
@@ -2643,5 +2643,5 @@ function sensV(){try{return parseFloat(localStorage.getItem('ar_sens')||'0.7')}c
 })();
 </script>
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}}catch(e){}</script>
-<script>try{(function(){var a=0,w=document.getElementById('orbw');if(!w)return;setInterval(function(){try{if(document.hidden)return;a=(a+47)%360;w.style.setProperty('--oa',a+'deg')}catch(e){}},1000)})()}catch(e){}</script>
+<script>try{(function(){var a=0,w=document.getElementById('orbw');if(!w)return;setInterval(function(){try{if(document.hidden)return;a=(a+43)%360;w.style.setProperty('--oa',a+'deg')}catch(e){}},500)})()}catch(e){}</script>
 </body></html>
