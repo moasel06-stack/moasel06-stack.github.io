@@ -120,7 +120,7 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 </head><body><div class="app">
   <div class="hdr">
     <button class="sq nb" id="nbtn" aria-label="News"><i></i>LOG</button>
-    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v256</small></h1>
+    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v257</small></h1>
     <button class="sq" id="sq" aria-label="Settings">&#9881;</button>
   </div>
   <div class="row3">
@@ -380,7 +380,7 @@ if(!window.Android){
         pr.then(function(out){window.onAI(id,out,'')}).catch(function(e){window.onAI(id,'',String((e&&e.message)||e))});
       }
     };
-    try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){})}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('archer-shell')===0)caches.delete(k)})}).catch(function(){})}}catch(e){}
+    if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
   })();
 }
 </script>
@@ -2642,5 +2642,7 @@ function sensV(){try{return parseFloat(localStorage.getItem('ar_sens')||'0.7')}c
   window.__arSetAv=function(a){apply(a,true);say(a==='m'?'ছেলের কণ্ঠে যাচ্ছি…':'মেয়ের কণ্ঠে যাচ্ছি…')};
 })();
 </script>
+<script>try{if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}}catch(e){}</script>
 <script>try{(function(){var a=0,w=document.getElementById('orbw');if(!w)return;setInterval(function(){try{if(document.hidden)return;a=(a+43)%360;w.style.setProperty('--oa',a+'deg')}catch(e){}},500)})()}catch(e){}</script>
+<script>try{window.addEventListener('load',function(){setTimeout(function(){try{var n=performance.getEntriesByType('navigation')[0];var m='BOOT: net '+Math.round(n.responseEnd)+'ms, parse '+Math.round(n.domContentLoadedEventEnd)+'ms, total '+Math.round(performance.now())+'ms';if(typeof window.dbg==='function'){window.dbg(m)}else{var a=JSON.parse(localStorage.getItem('ar_dbg')||'[]');var d=new Date();a.push(d.getMinutes()+':'+d.getSeconds()+' '+m);if(a.length>30)a=a.slice(-30);localStorage.setItem('ar_dbg',JSON.stringify(a))}}catch(e){}},400)})}catch(e){}</script>
 </body></html>
