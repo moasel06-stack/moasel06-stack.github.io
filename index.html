@@ -120,7 +120,7 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 </head><body><div class="app">
   <div class="hdr">
     <button class="sq nb" id="nbtn" aria-label="News"><i></i>LOG</button>
-    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v259</small></h1>
+    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v260</small></h1>
     <button class="sq" id="sq" aria-label="Settings">&#9881;</button>
   </div>
   <div class="row3">
@@ -2644,5 +2644,5 @@ function sensV(){try{return parseFloat(localStorage.getItem('ar_sens')||'0.7')}c
 </script>
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}}catch(e){}</script>
 <script>try{(function(){var a=0,w=document.getElementById('orbw');if(!w)return;setInterval(function(){try{if(document.hidden)return;a=(a+43)%360;w.style.setProperty('--oa',a+'deg')}catch(e){}},500)})()}catch(e){}</script>
-<script>try{window.addEventListener('load',function(){setTimeout(function(){try{var n=performance.getEntriesByType('navigation')[0];var m='BOOT: net '+Math.round(n.responseEnd)+'ms, parse '+Math.round(n.domContentLoadedEventEnd)+'ms, total '+Math.round(performance.now())+'ms';var d=document.createElement('div');d.textContent=m+'  (চাপলে বন্ধ)';d.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;z-index:99999;background:#06180e;color:#7dffb0;border:1.5px solid #2ee67a;border-radius:12px;padding:12px 14px;font:600 15px/1.4 monospace;text-align:center';d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},40000)}catch(e){}},400)})}catch(e){}</script>
+<script>try{window.addEventListener('load',function(){setTimeout(function(){try{var n=performance.getEntriesByType('navigation')[0];var pg=Math.round(performance.now());function txt(){var t='BOOT: page '+pg+'ms (parse '+Math.round(n.domContentLoadedEventEnd)+')';if(window.__appMs>0)t+=' | APP: ফোনে অ্যাপ চালু থেকে পর্দা আসা '+window.__appMs+'ms';return t+'  (চাপলে বন্ধ)'}var d=document.createElement('div');d.textContent=txt();d.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;z-index:99999;background:#06180e;color:#7dffb0;border:1.5px solid #2ee67a;border-radius:12px;padding:12px 14px;font:600 14px/1.45 monospace;text-align:center';d.onclick=function(){d.remove()};document.body.appendChild(d);var k=0,iv=setInterval(function(){try{d.textContent=txt()}catch(e){}if(++k>12)clearInterval(iv)},500);setTimeout(function(){try{d.remove()}catch(e){}},40000)}catch(e){}},400)})}catch(e){}</script>
 </body></html>
