@@ -60,6 +60,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #avimg[data-a="m"]{--hm:radial-gradient(ellipse 36% 26% at 50% 22%,#000 55%,transparent 100%),radial-gradient(ellipse 14% 16% at 24% 36%,#000 50%,transparent 100%),radial-gradient(ellipse 14% 16% at 78% 34%,#000 50%,transparent 100%)}
 @keyframes avh{0%,100%{transform:translate(-.9%,0) rotate(-1.7deg) skewX(-1.6deg)}50%{transform:translate(1.1%,.4%) rotate(1.8deg) skewX(1.8deg)}}
 @keyframes avb{0%,100%{filter:brightness(.95) drop-shadow(0 0 calc(var(--u)*3) rgba(70,255,225,.35))}50%{filter:brightness(1.12) drop-shadow(0 0 calc(var(--u)*8) rgba(70,255,225,.8))}}
+/* v252 orb ring + lighting */
+#orb{position:relative;z-index:1;border-color:transparent!important;background:none!important;box-shadow:none!important}
+#orbw::before{content:'';position:absolute;left:5%;top:5%;width:90%;aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;box-sizing:border-box;background:radial-gradient(circle at 50% 50%,rgba(40,255,200,.62) 0,rgba(20,200,170,.42) 28%,rgba(8,110,100,.34) 55%,rgba(2,34,34,.9) 100%);box-shadow:inset 0 0 18px rgba(40,255,210,.3)}
+#orbw::after{content:'';position:absolute;left:5%;top:5%;width:90%;aspect-ratio:1;border-radius:50%;z-index:2;pointer-events:none;background:conic-gradient(from 0deg,#38d9ff,#4f8cff,#8a6bff,#c06bff,#ff6fd0,#ff7a7a,#ff9a3c,#ffd23f,#b8f23a,#37f08a,#2ee6c8,#38d9ff);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 2.4px),#000 calc(100% - 2px),#000 100%,transparent 100%);mask:radial-gradient(circle closest-side,transparent calc(100% - 2.4px),#000 calc(100% - 2px),#000 100%,transparent 100%);filter:drop-shadow(0 0 4px rgba(130,220,255,.95)) drop-shadow(0 0 12px rgba(170,140,255,.85)) drop-shadow(0 0 24px rgba(255,140,200,.6));animation:orbspin 9s linear infinite}
+@keyframes orbspin{to{transform:rotate(360deg)}}
 #orbw #spk{z-index:3;text-shadow:0 0 6px #000,0 0 10px #000}
 #avsw{position:absolute;left:0;right:0;top:calc(var(--u)*-31);display:flex;justify-content:center;z-index:4}
 #avsw div{display:flex;border:calc(var(--u)*2.2) solid rgba(70,235,215,.85);border-radius:calc(var(--u)*7);overflow:hidden;background:rgba(2,16,8,.85)}
@@ -116,7 +121,7 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 </head><body><div class="app">
   <div class="hdr">
     <button class="sq nb" id="nbtn" aria-label="News"><i></i>LOG</button>
-    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v251</small></h1>
+    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v252</small></h1>
     <button class="sq" id="sq" aria-label="Settings">&#9881;</button>
   </div>
   <div class="row3">
@@ -2556,13 +2561,14 @@ function sensV(){try{return parseFloat(localStorage.getItem('ar_sens')||'0.7')}c
 
   function lines(){
     var st=$('stage').getBoundingClientRect(),svg=$('lines'),u=st.width/460;svg.setAttribute('viewBox','0 0 '+st.width+' '+st.height);
-    var orb=$('orb').getBoundingClientRect(),tx=orb.left-st.left+orb.width*0.07,cy=orb.top-st.top+orb.height/2;
+    var orb=$('orb').getBoundingClientRect(),tx=orb.left-st.left+orb.width*0.05,cy=orb.top-st.top+orb.height/2,ocx=orb.left-st.left+orb.width/2,ringR=orb.width*0.45,glow='';
     var cols={memory:'#27e3ff',chat:'#ff9a2e',soul:'#e9f5ee',setting:'#1fe86b'},h='';
     Array.prototype.forEach.call(document.querySelectorAll('.node'),function(n,i){
       var r=n.getBoundingClientRect(),x=r.right-st.left,y=r.top-st.top+r.height/2,ty=cy+[-19,-12,-1,8][i]*u,bx=x+[38,38,22,20][i]*u,dy=ty-y,sg=dy<0?-1:1,rr=Math.min(15*u,Math.abs(dy)/2),d=Math.abs(dy)<2?'M'+x+' '+y+' H'+tx:'M'+x+' '+y+' H'+(bx-rr)+' Q'+bx+' '+y+' '+bx+' '+(y+sg*rr)+' V'+(ty-sg*rr)+' Q'+bx+' '+ty+' '+(bx+rr)+' '+ty+' H'+tx;
+      var ddy=ty-cy,ex=ocx-Math.sqrt(Math.max(ringR*ringR-ddy*ddy,0))-2;d=d.replace(/H[\d.\-]+\s*$/,'H'+ex);glow+='<ellipse cx="'+(ex+1)+'" cy="'+ty+'" rx="'+(3*u)+'" ry="'+(2.1*u)+'" fill="'+cols[n.dataset.p]+'" opacity=".9" filter="url(#sg)"/>';
       h+='<path d="'+d+'" fill="none" stroke="'+cols[n.dataset.p]+'" stroke-width="'+(3.6*u)+'" stroke-linecap="round"/>';
     });
-    svg.innerHTML=h;
+    svg.innerHTML='<defs><filter id="sg" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2"/></filter></defs>'+h+glow;svg.style.overflow='visible';
   }
   window.addEventListener('resize',lines);setTimeout(lines,60);setTimeout(lines,500);
 
