@@ -120,7 +120,7 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 </head><body><div class="app">
   <div class="hdr">
     <button class="sq nb" id="nbtn" aria-label="News"><i></i>LOG</button>
-    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v262</small></h1>
+    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v263</small></h1>
     <button class="sq" id="sq" aria-label="Settings">&#9881;</button>
   </div>
   <div class="row3">
@@ -2588,7 +2588,7 @@ function sensV(){try{return parseFloat(localStorage.getItem('ar_sens')||'0.7')}c
     if(lastT&&dt<28)return;
     lastT=t;if(dt>100)dt=100;
     var W=cv.width,R=W*0.355,c=W/2;cx.clearRect(0,0,W,W);
-    ang+=0.055*dt/16.7;
+    ang+=0.028*dt/16.7;
     var ca=Math.cos(ang),sa=Math.sin(ang),tilt=0.4,ct=Math.cos(tilt),st=Math.sin(tilt);
     var g0=cx.createRadialGradient(c,c,0,c,c,R*1.05);g0.addColorStop(0,'rgba(190,255,235,.55)');g0.addColorStop(.4,'rgba(60,255,200,.22)');g0.addColorStop(1,'rgba(60,255,200,0)');
     cx.fillStyle=g0;cx.beginPath();cx.arc(c,c,R*1.05,0,6.283);cx.fill();
