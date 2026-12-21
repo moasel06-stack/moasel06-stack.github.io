@@ -120,7 +120,7 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 </head><body><div class="app">
   <div class="hdr">
     <button class="sq nb" id="nbtn" aria-label="News"><i></i>LOG</button>
-    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v264</small></h1>
+    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v265</small></h1>
     <button class="sq" id="sq" aria-label="Settings">&#9881;</button>
   </div>
   <div class="row3">
@@ -168,6 +168,17 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 <div class="sheet" id="sheet"><div class="box" id="box"></div></div>
 <div class="toast" id="toast"></div>
 
+<script>
+/* v265: copy app data (ar_*) into the app itself, so the native app can read it later. Keys and debug text are not copied. */
+(function(){try{var A=window.AndroidTTS;if(!A||!A.nativeStore)return;
+var skip={ar_dbg:1,ar_key:1,ar_groq:1,ar_ytkey:1};
+function ok(k){k=String(k);return k.indexOf('ar_')===0&&!skip[k]}
+var P=Storage.prototype,si=P.setItem,ri=P.removeItem;
+P.setItem=function(k,v){si.apply(this,arguments);try{if(this===window.localStorage&&ok(k))A.nativeStore(String(k),String(v))}catch(e){}};
+P.removeItem=function(k){ri.apply(this,arguments);try{if(this===window.localStorage&&ok(k))A.nativeStore(String(k),null)}catch(e){}};
+window.addEventListener('load',function(){setTimeout(function(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&ok(k))A.nativeStore(k,localStorage.getItem(k))}}catch(e){}},2500)});
+}catch(e){}})();
+</script>
 <script>
 /* Browser version: provides the same window.Android helpers the phone app has */
 var APPPK={'YouTube':['www.youtube.com','com.google.android.youtube'],'TikTok':['www.tiktok.com','com.zhiliaoapp.musically'],'Facebook':['www.facebook.com','com.facebook.katana'],'WhatsApp':['wa.me','com.whatsapp'],'Messenger':['m.me','com.facebook.orca'],'Instagram':['www.instagram.com','com.instagram.android'],'Gmail':['mail.google.com','com.google.android.gm'],'Google':['www.google.com','com.google.android.googlequicksearchbox'],'Maps':['maps.google.com','com.google.android.apps.maps'],'Play Store':['play.google.com','com.android.vending'],'Twitter':['twitter.com','com.twitter.android'],'IMO':['imo.im','com.imo.android.imoim'],'Telegram':['t.me','org.telegram.messenger'],'ChatGPT':['chatgpt.com','com.openai.chatgpt']};
