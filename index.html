@@ -120,7 +120,7 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 </head><body><div class="app">
   <div class="hdr">
     <button class="sq nb" id="nbtn" aria-label="News"><i></i>LOG</button>
-    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v265</small></h1>
+    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v266</small></h1>
     <button class="sq" id="sq" aria-label="Settings">&#9881;</button>
   </div>
   <div class="row3">
@@ -1013,6 +1013,8 @@ if(!window.Android){
     $('prog').style.width=(tasks.length?Math.max(8,Math.round(done/tasks.length*100)):8)+'%';
   }
   drawTasks();
+  /* v266: the app itself changes tasks and tells this page to read them again */
+  window.__reload=function(){try{var t2=ls('ar_tasks',null);if(t2){tasks=t2;drawTasks()}}catch(e){}};
 
   function arReport(){
   var L=[];function A(x){L.push(x)}
