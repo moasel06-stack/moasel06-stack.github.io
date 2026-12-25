@@ -120,7 +120,7 @@ ul.tasks li.done::before{background:radial-gradient(circle,var(--cyan) 0 42%,tra
 </head><body><div class="app">
   <div class="hdr">
     <button class="sq nb" id="nbtn" aria-label="News"><i></i>LOG</button>
-    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v267</small></h1>
+    <h1><svg class="logo" viewBox="0 0 24 24"><path d="M12 2 3 21h18z" fill="#1fe86b"/><rect x="8" y="12.5" width="8" height="4" rx="2" fill="#031006"/></svg>ARCHER AI<small>v268</small></h1>
     <button class="sq" id="sq" aria-label="Settings">&#9881;</button>
   </div>
   <div class="row3">
@@ -839,6 +839,8 @@ if(!window.Android){
   function reply(q){
     var s=q.toLowerCase();
     var oc=ownerCmd(q);if(oc)return oc;
+    if(/নতুন সংযোগ\s*চালু/.test(q)){try{localStorage.setItem('ar_nconn','1')}catch(e){}return{t:'নতুন সংযোগ চালু হলো। LIVE বন্ধ করে আবার চালু করুন।'}}
+    if(/নতুন সংযোগ\s*বন্ধ/.test(q)){try{localStorage.removeItem('ar_nconn')}catch(e){}return{t:'নতুন সংযোগ বন্ধ হলো। আগের মতো চলবে।'}}
     var wpd=waPending(q);if(wpd)return wpd;
     if(window.__waMsgAsk&&Date.now()-window.__waMsgAsk.at<60000){var wma=window.__waMsgAsk;window.__waMsgAsk=null;var wt=String(q).trim();if(wt&&!/^(?:না|থাক|বাদ|cancel)/i.test(wt)&&wt.length<=500)return waMsgAsk(wma.name,wt);return{t:'ঠিক আছে, মেসেজ লিখলাম না।'}}
     if(window.__waAsk&&Date.now()-window.__waAsk<45000&&String(q).trim().length<30&&!/ফোন|কল|করো/.test(q)){window.__waAsk=0;var wn3=waName(q).name||String(q).trim();window.__waPend={name:wn3,video:false,at:Date.now()};return{t:wn3+'-কে WhatsApp-এ কল করব? "হ্যাঁ" বলুন, না চাইলে "না" বলুন।'}}
